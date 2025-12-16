@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartu Ucapan Tahun Baru</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> 
+    
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <link rel="stylesheet" href="style.css"> 
+    
+</head>
+
+<body class="bg-new-year-blue flex items-center justify-center min-h-screen p-4 overflow-hidden">
+    
+    <audio id="newYearMusic" loop>
+        <source src="ABBA - Happy New Year (Video).mp3" type="audio/mp3"> 
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <div id="app">
+      <div class="firework-container">
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+</div>
+        <button 
+            @click="toggleMusic"
+            class="music-control absolute top-4 right-4 p-3 rounded-full 
+                   bg-white text-new-year-blue shadow-lg hover:shadow-xl transition z-50"
+        >
+            <i :class="isPlaying ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'" class="text-xl"></i>
+        </button>
+
+        <div 
+            class="card-container relative w-full max-w-lg h-96 
+                   bg-white shadow-2xl rounded-xl cursor-pointer 
+                   transition-transform duration-1000 transform-gpu" 
+            :class="{ 'is-open': isOpened }" 
+            @click="openCard"
+        >
+
+            <transition name="fade">
+                <div 
+                    v-if="!isOpened" 
+                    class="card-front absolute inset-0 flex flex-col items-center justify-center 
+                           bg-new-year-blue rounded-xl p-8 border-8 border-accent-silver 
+                           backface-hidden"
+                >
+                    <div class="absolute top-8 text-accent-silver">
+                       <i class="fa-solid fa-firework text-7xl animate-pulse"></i> 
+                       <i class="fa-solid fa-champagne-glasses text-7xl animate-pulse"></i> 
+                       <i class="fa-solid fa-calendar-days text-7xl animate-pulse"></i>
+                    </div>
+                    
+                    <div class="countdown-container mt-24 mb-4 text-white">
+                        <h2 class="text-2xl font-bold mb-2">Tahun Baru Tiba Dalam:</h2>
+                        <div class="flex justify-center space-x-4 text-4xl" id="countdown-timer">
+                            <span class="countdown-item">
+                                <span id="days">00</span><br>
+                                <small class="text-base">Hari</small>
+                            </span>
+                            <span class="countdown-item">
+                                <span id="hours">00</span><br>
+                                <small class="text-base">Jam</small>
+                            </span>
+                            <span class="countdown-item">
+                                <span id="minutes">00</span><br>
+                                <small class="text-base">Menit</small>
+                            </span>
+                            <span class="countdown-item">
+                                <span id="seconds">00</span><br>
+                                <small class="text-base">Detik</small>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <p class="greeting-prompt text-white text-3xl font-serif font-bold tracking-wider mt-4">
+                        <i class="fa-solid fa-computer-mouse text-3xl"></i>Klik untuk Membuka!
+                    </p>
+                </div>
+            </transition>
+
+            <transition name="fade">
+                <div 
+                    v-if="isOpened" 
+                    class="card-back absolute inset-0 flex flex-col items-center justify-center 
+                           bg-white rounded-xl text-center 
+                           transform rotate-y-180 backface-hidden"
+                >
+                    
+                    <i class="ribbon-bow fa-solid fa-star-of-life"></i> 
+
+                    <h1 class="text-new-year-blue text-5xl font-extrabold mb-4 font-serif flex items-center space-x-3">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Selamat Tahun Baru!</span> 
+                        <i class="fa-solid fa-champagne-glasses"></i>
+                    </h1>
+                    
+                    <p class="text-gray-700 text-xl mb-6">
+                        Semoga semangat baru, kesuksesan, dan kebahagiaan menyertai Anda sepanjang tahun ini.
+                    </p>
+                    <p class="signature text-accent-silver text-lg font-semibold italic">
+                        - Dari Duly's Family
+                    </p>
+                    
+                    <button 
+                        @click.stop="isOpened = false"
+                        class="mt-6 px-6 py-2 bg-new-year-blue text-white rounded-full 
+                               hover:bg-opacity-90 transition duration-300 shadow-lg font-semibold flex items-center space-x-2"
+                    >
+                        <i class="fa-solid fa-lock"></i> 
+                        <span>Tutup Kartu</span>
+                    </button>
+                </div>
+            </transition>
+
+        </div>
+    </div>
+
+    <footer class="fixed bottom-0 w-full p-2 text-center text-sm z-40">
+        <p class="text-black text-opacity-80 drop-shadow-md">
+            <i class="fa-solid fa-code "></i> Dibuat dengan <i class="fa-solid fa-heart"></i> oleh Jever18
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
